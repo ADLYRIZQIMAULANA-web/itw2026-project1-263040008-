@@ -1,0 +1,110 @@
+/* 1. VARIABEL WARNA & RESET DASAR */
+:root {
+    --bg-cream: #F7F3E9;        /* Warna utama background cream */
+    --bg-cream-dark: #ECE4D3;   /* Cream sedikit lebih gelap untuk card/hover */
+    --surface-white: #FCF9F2;   /* Off-white hangat untuk elemen menonjol */
+    --text-dark: #2B2623;       /* Coklat tua/hitam hangat (mudah dibaca) */
+    --text-muted: #6B625A;      /* Abu kecoklatan untuk deskripsi */
+    --accent: #B86B4B;          /* Terracotta lembut sebagai aksen */
+    --accent-hover: #9C573B;
+    --border-color: #DCD2BF;    /* Garis tepi halus */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: 'DM Sans', sans-serif;
+    background-color:#F7F3E9;
+    color: #2B2623;
+}
+
+body {
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.25s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    width: 90%;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.section {
+    padding: 90px 0;
+}
+
+/* 2.NAVBAR */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(247, 243, 233, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(247, 243, 233, 0.92);
+}
+
+nav {
+    width: 90%;
+    max-width: 1180px;
+    margin: 0 auto;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.logo {
+    margin-right: auto;
+}
+
+.logo h1, a.logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.logo span {
+    color: #B86B4B;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-links a {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #6B625A;
+    padding: 8px 16px;
+    border-radius: 99px;
+}
+
+.nav-links a:hover {
+    color: #2B2623;
+    background-color: #ECE4D3;
+}
+
+
+
