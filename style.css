@@ -367,3 +367,52 @@ nav {
 .text-link:hover {
     color: #B86B4B;
 }
+
+/* =========================================
+   6. SKILLS SECTION
+========================================= */
+#skills {
+    border-top: 1px solid #DCD2BF;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.skill-card {
+    background-color: #F7F3E9;
+    border: 1px solid #DCD2BF;
+    border-radius: 20px;
+    padding: 30px 24px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-6px);
+    background-color: #E8E1D7;
+    box-shadow: 0 14px 30px rgba(43, 38, 35, 0.06);
+}
+
+.skill-icon {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #B86B4B;
+    background-color: #E8E1D7;
+    padding: 6px 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.skill-card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.skill-card p {
+    font-size: 0.94rem;
+    color: #6B625A;
+}
