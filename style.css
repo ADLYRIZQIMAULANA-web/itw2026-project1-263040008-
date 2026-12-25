@@ -327,6 +327,7 @@ nav {
 /* =========================================
    5. ABOUT SECTION
 ========================================= */
+
 #about {
     border-top: 1px solid #DCD2BF;
 }
@@ -368,51 +369,196 @@ nav {
     color: #B86B4B;
 }
 
-/* =========================================
-   6. SKILLS SECTION
-========================================= */
-#skills {
-    border-top: 1px solid #DCD2BF;
-}
+/* 6. SKILLS SECTION */
+
 
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 22px;
+    align-items: stretch; /* Semua kartu punya tinggi yang sama */
 }
 
 .skill-card {
     background-color: #F7F3E9;
     border: 1px solid #DCD2BF;
     border-radius: 20px;
-    padding: 30px 24px;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    padding: 26px 22px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Mencegah gambar keluar dari radius kartu */
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
 .skill-card:hover {
     transform: translateY(-6px);
     background-color: #E8E1D7;
-    box-shadow: 0 14px 30px rgba(43, 38, 35, 0.06);
+    box-shadow: 0 14px 30px rgba(43, 38, 35, 0.08);
 }
 
 .skill-icon {
-    display: inline-block;
+    align-self: flex-start;
     font-size: 0.85rem;
     font-weight: 800;
     color: #B86B4B;
     background-color: #E8E1D7;
     padding: 6px 12px;
     border-radius: 8px;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
 
 .skill-card h3 {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     font-weight: 700;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
 .skill-card p {
-    font-size: 0.94rem;
+    font-size: 0.92rem;
+    color: #6B625A;
+    margin-bottom: 20px;
+}
+
+/* Wadah seragam untuk semua gambar ikon di dalam kartu */
+.skill-card img {
+    width: 100%;
+    height: 150px;          /* Tinggi seragam untuk semua kartu */
+    object-fit: contain;     /* Utuh tanpa terpotong seperti CSS3 tadi */
+    object-position: center;
+    margin-top: auto;        /* Sejajar rata bawah di semua kartu */
+    padding: 14px;
+    background-color: #F7F3E9;
+    border: 1px solid #DCD2BF;
+    border-radius: 14px;
+}
+
+/* Jika kamu ingin gambarnya tampil sebagai ikon kecil di sudut/atas */
+.skill-card img.skill-logo-sm {
+    width: 64px;
+    height: 64px;
+    padding: 8px;
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+@media (max-width: 960px) {
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* 7. PROJECTS SECTION (3 Kolom ke Samping)*/
+#projects {
+    border-top: 1px solid #DCD2BF;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+}
+
+.project-card {
+    background-color: #E8E1D7;
+    border: 1px solid #DCD2BF;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 34px rgba(43, 38, 35, 0.08);
+}
+
+.project-image {
+    position: relative;
+    height: 220px;
+    background-color: #ECE4D3;
+    overflow: hidden;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.05);
+}
+
+.project-category {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background-color: rgba(247, 243, 233, 0.92);
+    color: #B86B4B;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 99px;
+    border: 1px solid #DCD2BF;
+}
+
+.project-info {
+    padding: 22px 22px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.project-info h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.project-info p {
+    font-size: 0.92rem;
+    color: #6B625A;
+}
+
+.project-link {
+    min-width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #ECE4D3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.project-link:hover {
+    background-color: #B86B4B;
+    color: #fff;
+}
+
+.project-tags {
+    padding: 0 22px 22px;
+    margin-top: auto;
+    display: flex;
+    gap: 8px;
+}
+
+.project-tags span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 99px;
+    background-color: #ECE4D3;
+    border: 1px solid #DCD2BF;
     color: #6B625A;
 }
